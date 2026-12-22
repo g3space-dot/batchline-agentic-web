@@ -1,0 +1,89 @@
+{
+  "brand": "BatchLine Kitchen",
+  "networks": [
+    {
+      "name": "batchline_desk",
+      "front_man": "kitchen_desk",
+      "hocon": "./batchline_desk.network.json",
+      "description": "Plan oven decks, minimize allergen wash-down resets, verify food additive rules, and commit shift sheets with SHA-256 receipts.",
+      "tags": [
+        "agentified-website",
+        "small-business",
+        "scheduling",
+        "allergen-safety",
+        "open-source-tooling"
+      ],
+      "sample_queries": [
+        "Plan our current staged batch sheet and show how many minutes we save over FIFO order.",
+        "Audit an allergen sequence of sesame-zaatar-batard followed by country-sourdough.",
+        "Stage 12 extra Country Sourdough loaves and 8 Oat Cardamom Buns.",
+        "Ask AdditiveAtlas about EU/EFSA and California AB 418 status for E171 titanium dioxide.",
+        "Commit today's staged batch sheet under lead baker Minji.",
+        "Can you charge my credit card or certify a loaf as completely allergen-free?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://taffy92.github.io"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only AdditiveAtlas on https://taffy92.github.io after visitor consent, plus page-local deterministic actions."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "batchline_desk",
+    "front_man": "kitchen_desk",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#121317"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "batchline_desk",
+        "front_man": "kitchen_desk",
+        "aliases": [
+          "batchline_desk",
+          "kitchen_desk"
+        ],
+        "url": "batchline_desk"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_kitchen_state",
+      "calculate_batch_plan",
+      "check_allergen_sequence",
+      "stage_preorder_line",
+      "set_batch_quantities",
+      "commit_batch_sheet",
+      "clear_staged_sheet"
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "batchline_desk",
+      "front_man": "kitchen_desk",
+      "aliases": [
+        "batchline_desk",
+        "kitchen_desk"
+      ],
+      "url": "batchline_desk"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
