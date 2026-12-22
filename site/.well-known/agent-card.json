@@ -1,0 +1,34 @@
+{
+  "name": "BatchLine Kitchen",
+  "description": "Open Agentic bakery deck-oven scheduler, fail-closed allergen changeover auditor, and SHA-256 batch-sheet ledger. Public reads shared via nsdeploy action bridge; runs zero-key or with visitor BYOK.",
+  "version": "1.0.0",
+  "protocolVersion": "0.3",
+  "provider": {
+    "organization": "BatchLine Open Source (MIT)",
+    "url": "https://g3space-dot.github.io/batchline-agentic-web/"
+  },
+  "capabilities": {
+    "streaming": true,
+    "pushNotifications": false,
+    "stateTransitionHistory": false
+  },
+  "defaultInputModes": ["text/plain"],
+  "defaultOutputModes": ["text/plain", "application/json"],
+  "skills": [
+    {
+      "id": "calculate_batch_plan",
+      "name": "Deterministic Deck-Oven & Allergen Schedule Solver",
+      "description": "Computes Deck A/B schedules, mixer loads, flour/butter totals, and exact wash-down minutes saved vs FIFO."
+    },
+    {
+      "id": "check_allergen_sequence",
+      "name": "Fail-Closed Allergen Changeover Audit",
+      "description": "Flags sanitation wash-down resets between allergen tiers without ever declaring shared-floor items allergen-free."
+    }
+  ],
+  "agenticWeb": {
+    "manifest": "./agent-manifest.json",
+    "network": "./batchline_desk.network.json",
+    "bridge": "./bridge/action-bridge.html"
+  }
+}

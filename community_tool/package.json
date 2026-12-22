@@ -1,0 +1,28 @@
+{
+  "name": "oaw-action-check",
+  "version": "1.0.0",
+  "description": "Zero-dependency action-contract, least-privilege, sly_data leak, and bridge-safety auditor + SVG badge generator for Open Agentic Web (MVP Profile 0.3) sites.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "bin": {
+    "oaw-action-check": "./oaw-action-check.mjs"
+  },
+  "exports": {
+    ".": "./oaw-action-check-core.mjs"
+  },
+  "scripts": {
+    "test": "node --test \"test/*.test.mjs\""
+  },
+  "keywords": [
+    "open-agentic-web",
+    "neuro-san",
+    "conformance",
+    "agent-manifest",
+    "sly-data",
+    "security",
+    "validator"
+  ]
+}

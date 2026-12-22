@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="252" height="24" role="img" aria-label="OAW Action Check: PASS 100% (8/8)">
+  <title>OAW Action Check: PASS 100% (8/8)</title>
+  <rect width="122" height="24" rx="12" fill="#121317"/>
+  <rect x="110" width="12" height="24" fill="#121317"/>
+  <rect x="122" width="130" height="24" rx="12" fill="#2d3138"/>
+  <rect x="122" width="12" height="24" fill="#2d3138"/>
+  <g fill="#ffffff" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="11" font-weight="600" text-anchor="middle">
+    <text x="61" y="16">OAW Action Check</text>
+    <text x="187" y="16">PASS 100% (8/8)</text>
+  </g>
+</svg>

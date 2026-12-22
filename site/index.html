@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>BatchLine — Open Agentic Bakery &amp; Small-Kitchen Production Desk</title>
+    <meta name="description" content="Deterministic deck-oven scheduler, fail-closed allergen changeover auditor, deny-by-default sly_data vault, and MIT oaw-action-check community tool on the Open Agentic Web (MVP Profile 0.3).">
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+    <link rel="agent-manifest" href="./agent-manifest.json">
+    <link rel="stylesheet" href="./styles.css">
+    <script type="module" src="./script.js"></script>
+    <script type="module" src="./site.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="#top">
+          <span class="brand-mark">BL</span>
+          <span>BatchLine Kitchen</span>
+        </a>
+        <nav class="nav-pills" aria-label="Primary sections">
+          <a class="nav-pill active" href="#workbench">Workbench</a>
+          <a class="nav-pill" href="#simulator">Offline Sim</a>
+          <a class="nav-pill" href="#action-check">Action Check</a>
+          <a class="nav-pill" href="#assistant">Live Agent</a>
+        </nav>
+        <div class="topbar-meta">
+          <span id="version-pill" class="chip">sheet v1</span>
+          <span class="chip chip-dark">MVP 0.3</span>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="shell">
+      <section class="hero">
+        <div class="hero-eyebrow">
+          <span class="chip chip-dark">Open Agentic Web</span>
+          <span class="chip">4-Agent Neuro SAN Graph</span>
+          <span class="chip chip-accent">Zero-Key Workbench + BYOK Otari</span>
+          <span id="page-feedback" class="chip chip-ok" role="status" hidden></span>
+        </div>
+        <h1>Plan morning oven decks, isolate allergens, keep margins private.</h1>
+        <p class="hero-sub">
+          A static Open Agentic Web desk built for independent bakeries and small kitchens — zero backend, zero monthly per-token bill. Deterministic browser code schedules two oven decks and flags allergen wash-down resets. Four least-privilege browser agents handle planning, cross-origin AdditiveAtlas checks, and human-confirmed SHA-256 batch commits.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#workbench">Open Production Workbench</a>
+          <a class="btn" href="#simulator">Run Offline 4-Agent Replay</a>
+          <a class="btn" href="#action-check">Inspect oaw-action-check CLI</a>
+          <a class="btn" href="#assistant">Launch Live BYOK Runtime</a>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Projected Finish Clock</div>
+            <div id="kpi-finish" class="kpi-value">--:--</div>
+            <div id="kpi-finish-note" class="kpi-note">Calculating deck schedule…</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Wash-Down Time Saved</div>
+            <div id="kpi-saved" class="kpi-value">0 min</div>
+            <div id="kpi-saved-note" class="kpi-note">Allergen-grouped vs FIFO (deterministic sim)</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Deck A + B Utilization</div>
+            <div id="kpi-util" class="kpi-value">0%</div>
+            <div id="kpi-util-note" class="kpi-note">Shift starts 03:00</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Wholesale Gross Margin</div>
+            <div id="kpi-vault" class="kpi-value">0.0%</div>
+            <div id="kpi-vault-note" class="kpi-note">Locked inside browser sly_data</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="workbench" class="section">
+        <div class="section-head">
+          <div>
+            <h2>Morning Production &amp; Allergen Workbench</h2>
+            <p>Every button below calls the exact same <code>App.page</code> methods that the agent runtime wraps in <code>site-actions.js</code>. Edit quantities to watch Deck A/B schedules and wash-down resets recalculate instantaneously without an LLM call.</p>
+          </div>
+          <button id="btn-reset-default" type="button" class="btn btn-sm">Reset default shift</button>
+        </div>
+
+        <div class="bento">
+          <div class="workbench-grid">
+            <div>
+              <div class="audit-head-row" style="margin-bottom:10px">
+                <strong>Staged Shift SKUs (8 items)</strong>
+                <span class="chip">Synthetic demo bakehouse</span>
+              </div>
+              <div id="sku-list" class="sku-list"></div>
+            </div>
+
+            <div class="bento-white">
+              <div class="audit-head-row">
+                <div>
+                  <strong>Oven Deck Timeline (03:00 shift start)</strong>
+                  <div style="font-size:12px;color:var(--ink-3)">Vertical rule marks the 07:30 morning drop cutoff.</div>
+                </div>
+                <div class="segmented" role="group" aria-label="Scheduling algorithm">
+                  <button id="mode-optimal" type="button" class="seg-btn active">Allergen-Grouped</button>
+                  <button id="mode-fifo" type="button" class="seg-btn">Naive FIFO</button>
+                </div>
+              </div>
+
+              <div id="gantt-box" class="gantt-box"></div>
+              <div class="gantt-legend">
+                <span><span class="swatch" style="background:#dde1ea"></span>Preheat</span>
+                <span><span class="swatch" style="background:#121317"></span>Tier 1–2 bake (gluten / dairy / egg)</span>
+                <span><span class="swatch" style="background:#4a372c"></span>Tier 3–4 bake (sesame / tree_nuts)</span>
+                <span><span class="swatch" style="background:#6a3133"></span>Allergen wash-down reset</span>
+              </div>
+
+              <div id="schedule-stats" class="metrics-strip"></div>
+
+              <div class="notice-bar">
+                <strong>Shared-floor allergen notice (fail-closed):</strong> No item is certified allergen-free. Grouping tiers reduces costly strip-downs between runs, but trace cross-contact remains possible.
+                <ul id="wash-transitions" class="transition-list"></ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="split-2">
+            <div class="bento-white">
+              <div class="audit-head-row">
+                <strong>Private Margin Vault (<code>sly_data</code> boundary)</strong>
+                <span id="margin-status-badge" class="chip chip-ok">MEETS FLOOR</span>
+              </div>
+              <p style="font-size:12.5px;color:var(--ink-2);margin:6px 0 0">
+                Unit ingredient costs, margin floor, and kitchen notes live only in browser memory. Neither the LLM router nor AdditiveAtlas ever sees them.
+              </p>
+              <div class="field-row">
+                <div class="field" style="flex:0 1 130px">
+                  <label for="vault-floor">Margin floor (%)</label>
+                  <input id="vault-floor" type="number" min="0" max="95" value="58">
+                </div>
+                <div class="field">
+                  <label for="vault-note">Internal kitchen note</label>
+                  <input id="vault-note" type="text" maxlength="200" value="Hold 2 spare Deck-A racks for Oak St café rain-day rush.">
+                </div>
+                <button id="btn-update-vault" type="button" class="btn btn-sm">Update vault</button>
+              </div>
+              <div class="split-2" style="margin-top:12px">
+                <div>
+                  <span class="chip">Model / Peer Sees</span>
+                  <pre id="xray-public" class="code-block light"></pre>
+                </div>
+                <div>
+                  <span class="chip chip-dark">Locked in sly_data</span>
+                  <pre id="xray-private" class="code-block"></pre>
+                </div>
+              </div>
+            </div>
+
+            <div class="bento-white">
+              <div class="audit-head-row">
+                <strong>Commit Ledger (Human Gate + SHA-256 Chain)</strong>
+                <span class="chip">effect: "irreversible"</span>
+              </div>
+              <p style="font-size:12.5px;color:var(--ink-2);margin:6px 0 0">
+                Committing checks <code>expectedVersion</code> first and opens the exact same modal dialog that <code>commit_clerk</code> triggers in the live runtime.
+              </p>
+              <div class="field-row">
+                <div class="field">
+                  <label for="lead-baker">Lead baker sign-off</label>
+                  <input id="lead-baker" type="text" maxlength="80" placeholder="e.g., Minji" value="Minji">
+                </div>
+                <button id="btn-commit-sheet" type="button" class="btn btn-primary">Commit Batch Sheet</button>
+                <button id="btn-clear-sheet" type="button" class="btn btn-danger">Clear Staged</button>
+                <button id="btn-export-ledger" type="button" class="btn btn-sm">Export JSON</button>
+              </div>
+              <div id="ledger-list" class="ledger-list"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="simulator" class="section">
+        <div class="section-head">
+          <div>
+            <h2>Zero-Key 4-Agent Simulation &amp; Architecture</h2>
+            <p>Inspect how BatchLine separates duties across four Neuro SAN agents without entering an API key. Only <code>commit_clerk</code> holds irreversible actions; only <code>allergen_guard</code> may ask AdditiveAtlas across origins after a visitor consent card.</p>
+          </div>
+        </div>
+        <div class="bento">
+          <div class="arch-grid">
+            <div class="arch-card">
+              <strong>kitchen_desk (front)</strong>
+              <p>Read-only triage, baseline schedule queries, CRUSE rendering. Cannot commit or clear directly.</p>
+            </div>
+            <div class="arch-card">
+              <strong>capacity_scheduler</strong>
+              <p>Runs deterministic deck solver and undoable writes (<code>stage_preorder_line</code>, <code>set_batch_quantities</code>).</p>
+            </div>
+            <div class="arch-card">
+              <strong>allergen_guard</strong>
+              <p>Audits wash-down transitions (fail-closed) and calls live <code>additive_atlas_additive_atlas</code> after consent.</p>
+            </div>
+            <div class="arch-card">
+              <strong>commit_clerk (isolated)</strong>
+              <p>Sole holder of <code>irreversible</code> commit/clear actions with <code>expectedVersion</code> lock + dialog.</p>
+            </div>
+          </div>
+          <div id="sim-cards" class="sim-grid"></div>
+          <div id="sim-detail" class="bento-white"></div>
+        </div>
+      </section>
+
+      <section id="action-check" class="section">
+        <div class="section-head">
+          <div>
+            <h2>Community Tool: <code>oaw-action-check</code> (MIT, Zero Deps)</h2>
+            <p>Live in-browser run of the same reusable CLI engine shipped in <code>community_tool/</code>. Checks eight action-contract, least-privilege, <code>sly_data</code> canary, and cross-origin bridge safety rules that static file checkers do not test.</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button id="btn-rerun-audit" type="button" class="btn btn-sm">Re-run audit</button>
+            <button id="btn-copy-badge" type="button" class="btn btn-sm">Copy Badge SVG</button>
+            <button id="btn-copy-md" type="button" class="btn btn-sm">Copy Markdown</button>
+          </div>
+        </div>
+        <div class="bento">
+          <div class="audit-head-row">
+            <div class="badge-preview">
+              <span id="audit-summary" class="chip">Running audit…</span>
+              <span id="audit-badge-slot"></span>
+            </div>
+            <span class="chip">node community_tool/oaw-action-check.mjs ./site --badge badge.svg</span>
+          </div>
+          <div style="overflow-x:auto">
+            <table class="audit-table">
+              <thead>
+                <tr>
+                  <th style="width:70px">Code</th>
+                  <th style="width:270px">Rule</th>
+                  <th style="width:90px">Status</th>
+                  <th>Evidence</th>
+                </tr>
+              </thead>
+              <tbody id="audit-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="assistant" class="section">
+        <div class="section-head">
+          <div>
+            <h2>Ask BatchLine Kitchen (Live Browser Runtime)</h2>
+            <p>Runs the unmodified <code>cognizant-ai-labs/agentic-web</code> browser runtime directly in your tab. Default router: hosted Mozilla Otari (<code>alibaba/qwen3.8-flash</code>), or plug in OpenRouter, OpenAI, Anthropic, Gemini, or local Ollama.</p>
+          </div>
+          <span class="chip">Bridge: 3 public read actions (callerOrigins: "*")</span>
+        </div>
+        <div class="bento">
+          <p class="assistant-note">
+            Your chat messages and public page state go only to the LLM provider you pick in AI model settings. Your API key stays in your browser and is never sent to AdditiveAtlas or any partner site. Irreversible actions always open a confirmation dialog before running.
+          </p>
+          <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the runtime could not load. The workbench and offline simulator above remain usable.</p>
+          <div id="agent-app">
+            <div data-ns-slot="header"></div>
+            <div class="assistant-panels">
+              <div data-ns-slot="chat"></div>
+              <div data-ns-slot="agents"></div>
+            </div>
+            <div data-ns-slot="settings"></div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <div>
+          <strong>BatchLine Kitchen</strong> · Synthetic bakehouse demo (no real orders, payments, or medical allergen-free claims). Open source: MIT (<code>site/</code> + <code>community_tool/</code>); <code>site/runtime/</code> unmodified Apache 2.0.
+        </div>
+        <div>
+          Manifest: <a href="./agent-manifest.json">agent-manifest.json</a> · Network: <a href="./batchline_desk.network.json">batchline_desk.network.json</a> · A2A: <a href="./.well-known/agent-card.json">agent-card.json</a>
+        </div>
+      </footer>
+    </main>
+  </body>
+</html>
